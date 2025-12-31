@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RightsKeeper - Copyright Protection Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                RightsKeeper
+            </div>
+            <nav>
+                <a href="#" id="navDashboard" class="active">Dashboard</a>
+                <a href="#" id="navSearch">Search</a>
+                <a href="#">Settings</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="dashboardSection" class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Total Scans</h3>
+                        <p id="statTotalScans">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <h3>High Risk</h3>
+                        <p id="statHighRisk">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛡️</div>
+                    <div class="stat-info">
+                        <h3>Takedowns</h3>
+                        <p id="statTakedowns">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-info">
+                        <h3>System Status</h3>
+                        <p id="statStatus">--</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="searchSection" class="hero">
+                <h1>Protect Your Content</h1>
+                <p>Monitor YouTube for copyright infringements with AI-powered analysis.</p>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Enter keywords to search...">
+                    </div>
+                    <div class="search-divider">OR</div>
+                    <div class="search-box">
+                        <input type="text" id="originalUrlInput"
+                            placeholder="Paste Original Video URL for visual matching...">
+                    </div>
+                    <button id="searchBtn">
+                        <span id="btnText">Scan Now</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-grid hidden">
+                <!-- Results will be injected here -->
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

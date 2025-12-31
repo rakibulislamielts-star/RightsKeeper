@@ -1,0 +1,54 @@
+{% if not htmx %}
+{% extends "base.html" %}
+{% endif %}
+
+{% block content %}
+<div class="container mt-4">
+    {% if not htmx %}<h3>Scan Results</h3>{% endif %}
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if results %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Thumbnail</th>
+                    <th>Title</th>
+                    <th>Channel</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in results %}
+                <tr>
+                    <td><img src="{{ res.thumbnail_url }}" alt="thumb" width="120" class="img-thumbnail"></td>
+                    <td>
+                        <a href="https://youtube.com/watch?v={{ res.video_id }}" target="_blank"
+                            class="text-decoration-none fw-bold">
+                            {{ res.title }}
+                        </a>
+                    </td>
+                    <td>{{ res.channel_title }}</td>
+                    <td>
+                        {% if res.match_type == 'Visual Match' %}
+                        <span class="badge bg-danger">Visual Copy</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Potentially Related</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger">Report</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% if not error %}<div class="alert alert-info">No potential copies found.</div>{% endif %}
+    {% endif %}
+</div>
+{% endblock %}

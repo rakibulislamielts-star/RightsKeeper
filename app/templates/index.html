@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero rounded-3 text-center mb-5">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold">RightsKeeper</h1>
+        <p class="lead mb-4">Advanced YouTube Copyright Monitoring & Protection</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/register" class="btn btn-light btn-lg px-4 gap-3">Get Started</a>
+            <a href="/login" class="btn btn-outline-light btn-lg px-4">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row text-center mb-5">
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3>🔍 Smart Search</h3>
+                    <p>Find copies of your videos instantly using our advanced search algorithms.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3>🖼️ Visual Matching</h3>
+                    <p>We analyze thumbnails and video frames to detect even modified re-uploads.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h3>🛡️ Quick Action</h3>
+                    <p>Issue takedowns and manage your copyright claims from a single dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

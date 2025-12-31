@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+google-api-python-client
+python-dotenv
+requests
+imagehash
+Pillow
+sqlalchemy
+jinja2
+python-multipart
+passlib[bcrypt]
+python-jose[cryptography]
+stripe
