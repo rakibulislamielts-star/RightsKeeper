@@ -1,0 +1,30 @@
+name: Deploy to cPanel (FTP)
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  web-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v4
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # The directory on the server where your app lives.
+          # WARNING: Be careful not to wipe your entire public_html
+          server-dir: /RightsKeeper/ 
+          # Files to exclude from upload
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/venv/**
+            **/.env
+            **/__pycache__/**
